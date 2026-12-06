@@ -58,6 +58,14 @@
   .hero-text .lead{font-size:1.35rem;color:#dfe9e3;font-weight:300;max-width:440px}
   .hero-text .sub{font-size:1.02rem;color:#aec4bb;margin-top:12px;max-width:460px}
   .hero-cta{margin-top:34px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .hero-give{display:inline-block;margin-top:26px;padding:14px 20px;border:1.5px solid var(--gold2);border-radius:14px;background:rgba(217,176,106,.12);color:#eef3ef;font-size:1.02rem;line-height:1.5;text-decoration:none;max-width:520px;transition:.25s}
+  .hero-give span{color:var(--gold2);font-weight:600}
+  .hero-give b{color:#fff}
+  .hero-give:hover{background:rgba(217,176,106,.22);transform:translateY(-2px)}
+  .pair-poem{column-count:2;column-gap:56px;max-width:940px;text-align:left}
+  .pair-poem .pp-title,.pair-poem .pp-heb,.pair-poem .pp-note{column-span:all;text-align:center}
+  .pair-poem p{break-inside:avoid;font-size:1rem!important;line-height:1.55!important;margin-bottom:12px!important}
+  @media(max-width:700px){.pair-poem{column-count:1;text-align:center}}
   .hero-charity{margin-top:26px;font-size:1.12rem;color:#b8d4c8}
   .hero-cover{display:flex;justify-content:center;position:relative}
   .hero-cover img{width:340px;max-width:82%;border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
@@ -107,15 +115,15 @@
   .bts{background:linear-gradient(180deg,var(--cream),var(--paper))}
   .bts h2{font-size:2.8rem;color:var(--ink)}
   .bts .intro{max-width:680px;margin:14px auto 0;color:var(--mut);font-size:1.08rem}
-  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;max-width:860px;margin:54px auto 0}
+  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;max-width:780px;margin:40px auto 0}
   .pair figure{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(20,58,49,.16)}
-  .pair figure img{width:100%;height:330px;object-fit:cover;display:block;transition:.5s}
+  .pair figure img{width:100%;height:280px;object-fit:cover;display:block;transition:.5s}
   .pair figure:hover img{transform:scale(1.04)}
   .pair .tag{position:absolute;top:14px;left:14px;background:rgba(14,42,36,.82);color:#fff;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:7px 13px;border-radius:999px;backdrop-filter:blur(4px)}
   .pair .ill-fig{background:var(--cream)}
   .pair .ill-fig img{object-fit:contain;background:var(--cream);padding:10px}
   .pair-arrow{font-family:'Frank Ruhl Libre',serif;font-size:2rem;color:var(--gold);text-align:center}
-  .pair-poem{max-width:560px;margin:34px auto 0;text-align:center;font-family:'Frank Ruhl Libre',serif;color:var(--ink)}
+  .pair-poem{margin:34px auto 0;font-family:'Frank Ruhl Libre',serif;color:var(--ink)}
   .pair-poem .pp-title{font-size:1.6rem;font-weight:600;color:var(--sea)}
   .pair-poem .pp-heb{direction:rtl;color:var(--mut);font-size:1rem;margin:2px 0 18px}
   .pair-poem p{font-style:italic;font-size:1.18rem;line-height:1.6;margin:0 0 14px}
@@ -320,7 +328,7 @@
       <div class="hero-cta reveal d3">
         <span class="coming" style="border-color:var(--gold2);color:var(--gold2)">📖 Coming soon on Amazon</span>
       </div>
-      <p class="hero-charity reveal d4">A portion of every copy supports <b style="color:#fff">reservists returning home</b>.</p>
+      <a class="hero-give reveal d4" href="#give">🌊 <span>Every copy gives back:</span> a portion of the proceeds goes to <b>Sfat HaYam</b>, helping reservists find their way home →</a>
     </div>
     <div class="hero-cover reveal d2"><img src="img/cover-en.jpg" alt="Dual Reality book cover"></div>
   </div>
@@ -347,6 +355,30 @@
   </div>
 </section>
 
+<!-- AUTHOR -->
+<section class="author">
+  <div class="wrap author-grid">
+    <div class="author-photos reveal">
+      <figure class="tall"><img src="img/portrait.jpg" alt="Tal in uniform, Lebanon"><figcaption>Tal · last reserve round, Lebanon</figcaption></figure>
+      <figure><img src="img/lecture.jpg" alt="Tal speaking on stage"><figcaption>Tal's lecture</figcaption></figure>
+      <figure><img src="img/brothers.jpg" alt="With his unit"><figcaption>October 7th</figcaption></figure>
+    </div>
+    <div class="author-text">
+      <span class="eyebrow reveal">The author</span>
+      <h2 class="reveal">Tal Hoch</h2>
+      <div class="hero-heb reveal d1" style="color:var(--sea);font-size:1.25rem;font-family:'Frank Ruhl Libre',serif;font-style:italic">"Hey, I'm Tal. One like everyone else."</div>
+      <p class="reveal d1">Tal is a paratrooper in the IDF reserves and a student of Business &amp; Entrepreneurship at Reichman University. Before the war, he was living and working in New York and backpacking through South America, with a return ticket in hand.</p>
+      <p class="reveal d2">On October 7th, instead of that flight, he put on a uniform for his first-ever reserve duty, and served through Gaza, Lebanon and beyond. In the long nights between operations, he began to write. Not for a book. Just to survive.</p>
+      <p class="reveal d2">Those words became <i>Dual Reality</i>. The Hebrew edition has reached hundreds of readers and grew into talks and gatherings across Israel.</p>
+      <p class="sig reveal d3">"One of many. A paratrooper, a regular guy, a small soldier."</p>
+      <div class="links-row reveal d3">
+        <a class="chip" href="https://www.instagram.com/tal_hoch" target="_blank" rel="noopener">◎ Instagram</a>
+        <a class="chip" href="https://www.metziotkfula.com/" target="_blank" rel="noopener">⬡ Hebrew website</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FRONT & BACK COVER -->
 <section class="covers center">
   <div class="wrap">
@@ -366,13 +398,40 @@
     <span class="eyebrow reveal">From the pages</span>
     <div class="rule reveal"></div>
     <h2 class="reveal">A few lines</h2>
-    <div class="ex-grid" style="text-align:right">
+    <div class="ex-grid" style="text-align:left">
       <div class="ex-card reveal d1"><div class="q">The newspapers write the number of the fallen mount,<br>Don’t forget these are my brothers; they are angels you count.</div><div class="src">Numbers and People</div></div>
       <div class="ex-card reveal d2"><div class="q">I asked for justice to rule<br>Swore that was my fighting fuel<br>I promise to make it right<br>Even if I get lost in the fight</div><div class="src">Days of Darkness</div></div>
       <div class="ex-card reveal d1"><div class="q">It hurts more than ever;<br>Fearful of a future to which we said “Never”</div><div class="src">Numbers and People</div></div>
       <div class="ex-card reveal d2"><div class="q">I promised to remember what I don’t understand<br>There is a single heart of one people in this promised land</div><div class="src">And You Shall Love</div></div>
       <div class="ex-card reveal d1"><div class="q">The abrupt transitions, though the people are the same,<br>from ruins to home, from crutches to a cane.<br>from the rushes, risks and strife,<br>to plain ordinary life.</div><div class="src">I Apologize</div></div>
       <div class="ex-card reveal d2"><div class="q">I am sorry friend but no glory<br>I wish this was a different story<br>Maybe one not written in blood<br>Something that could be understood</div><div class="src">A Different Story</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SFAT HAYAM -->
+<section class="sfat" id="give">
+  <div class="wrap">
+    <div class="topline">
+      <span class="eyebrow reveal" style="color:var(--gold2)">The cause behind the book</span>
+      <h2 class="reveal">Every copy gives back</h2>
+      <div class="proceeds reveal d1">A portion of <b>every single copy</b> of <i>Dual Reality</i> goes directly to <b>Sfat HaYam</b>, helping reservists find their way home.</div>
+    </div>
+    <div class="sfat-feature">
+      <img class="reveal" src="img/beach.jpg" alt="Sfat HaYam, healing by the sea">
+      <div>
+        <h2 class="reveal" style="font-size:2.4rem">Sfat HaYam</h2>
+        <p class="reveal d1" style="font-family:'Frank Ruhl Libre',serif;font-style:italic;font-size:1.3rem;color:var(--gold2);margin-bottom:18px">Breath, water, and a way back.</p>
+        <p class="reveal d1">Sfat HaYam ("Language of the Sea") was born during the war. It walks alongside IDF reservists and bereaved families on the hardest road of all: the one back to ordinary life. Through workshops of breathwork, freediving and cold-water immersion, it helps them build personal anchors and the tools to carry what they've seen.</p>
+        <p class="reveal d2">It's the quiet answer to the question at the heart of this book: what we really needed wasn't someone with the right words. It was someone who would simply be there.</p>
+        <div class="sfat-stats reveal d2">
+          <span class="stat">2,000+<small>participants so far</small></span>
+          <span class="stat">Since 2023<small>born during the war</small></span>
+        </div>
+        <div class="links-row reveal d3">
+          <a class="chip" style="background:var(--gold);color:#2a2008;border-color:var(--gold)" href="https://www.sfat-hayam.com/" target="_blank" rel="noopener">🌊 Visit sfat-hayam.com →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -416,41 +475,6 @@
     </div>
     <div class="pair-poem reveal d1"><div class="pp-title">The Survivor on Four Legs</div><div class="pp-heb">השורד על ארבע</div><p>He moves through the wreckage eyes wide, scarred and scared<br>his home destroyed, lost, he looks at me to see if I care</p><p>No words – my eyes shedding tears<br>We share a language of love and fear.</p><p>I tried to apologize for all of us<br>he stands helpless before me<br>his senseless pain is clear to see.</p><p>I opened a can of food<br>and for a moment he relaxed<br>ate quickly, swallowing everything<br>drank warm water, gulp after gulp<br>lifted his eyes like he couldn't believe it</p><p>I held my heart out to him in my hands<br>told him there was nothing I could fix</p><p>It felt like we'd just begun<br>and it was already over</p><p>He turned away and started walking<br>searching for the home he once had<br>limping slightly<br>no faith left in him<br>we let him down too</p><div class="pp-note">Tal found this dog in Kfar Aza in the very first days of the war.</div></div>
 
-    <div class="gallery reveal d1">
-      <figure class="g-full"><img src="img/heli.jpg" alt="Convoy and helicopter in the field at dusk"><figcaption>The front line.</figcaption></figure>
-      <figure class="g-a"><img src="img/restface.jpg" alt="Between operations"><figcaption>Between two worlds.</figcaption></figure>
-      <figure class="g-b"><img src="img/reading-book.jpg" alt="Reading the book in the field"><figcaption>Reading, in the quiet between.</figcaption></figure>
-      <figure class="g-c"><img src="img/room.jpg" alt="With a brother in arms"><figcaption>Brothers in arms.</figcaption></figure>
-      <figure class="g-f"><img src="img/ruins.jpg" alt="Ruins at dusk"><figcaption>In the ruins, as the light goes.</figcaption></figure>
-      <figure class="g-g"><img src="img/position.jpg" alt="On the overlook"><figcaption>On the line.</figcaption></figure>
-      <figure class="g-d"><img src="img/library.jpg" alt="At the National Library of Israel"><figcaption>At the National Library of Israel.</figcaption></figure>
-      <figure class="g-e"><img src="img/rest.jpg" alt="A moment of quiet"><figcaption>A moment of quiet.</figcaption></figure>
-      <figure class="g-h"><img src="img/signing.jpg" alt="Tal signing books"><figcaption>Signing copies, back home.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- AUTHOR -->
-<section class="author">
-  <div class="wrap author-grid">
-    <div class="author-photos reveal">
-      <figure class="tall"><img src="img/portrait.jpg" alt="Tal in uniform, Lebanon"><figcaption>Tal · last reserve round, Lebanon</figcaption></figure>
-      <figure><img src="img/lecture.jpg" alt="Tal speaking on stage"><figcaption>Tal's lecture</figcaption></figure>
-      <figure><img src="img/brothers.jpg" alt="With his unit"><figcaption>October 7th</figcaption></figure>
-    </div>
-    <div class="author-text">
-      <span class="eyebrow reveal">The author</span>
-      <h2 class="reveal">Tal Hoch</h2>
-      <div class="hero-heb reveal d1" style="color:var(--sea);font-size:1.25rem;font-family:'Frank Ruhl Libre',serif;font-style:italic">"Hey, I'm Tal. One like everyone else."</div>
-      <p class="reveal d1">Tal is a paratrooper in the IDF reserves and a student of Business &amp; Entrepreneurship at Reichman University. Before the war, he was living and working in New York and backpacking through South America, with a return ticket in hand.</p>
-      <p class="reveal d2">On October 7th, instead of that flight, he put on a uniform for his first-ever reserve duty, and served through Gaza, Lebanon and beyond. In the long nights between operations, he began to write. Not for a book. Just to survive.</p>
-      <p class="reveal d2">Those words became <i>Dual Reality</i>. The Hebrew edition has reached hundreds of readers and grew into talks and gatherings across Israel.</p>
-      <p class="sig reveal d3">"One of many. A paratrooper, a regular guy, a small soldier."</p>
-      <div class="links-row reveal d3">
-        <a class="chip" href="https://www.instagram.com/tal_hoch" target="_blank" rel="noopener">◎ Instagram</a>
-        <a class="chip" href="https://www.metziotkfula.com/" target="_blank" rel="noopener">⬡ Hebrew website</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -475,29 +499,22 @@
   </div>
 </section>
 
-<!-- SFAT HAYAM -->
-<section class="sfat">
+<!-- GALLERY -->
+<section class="bts center" style="padding-top:20px">
   <div class="wrap">
-    <div class="topline">
-      <span class="eyebrow reveal" style="color:var(--gold2)">The cause behind the book</span>
-      <h2 class="reveal">Every copy gives back</h2>
-      <div class="proceeds reveal d1">A portion of <b>every single copy</b> of <i>Dual Reality</i> goes directly to <b>Sfat HaYam</b>, helping reservists find their way home.</div>
-    </div>
-    <div class="sfat-feature">
-      <img class="reveal" src="img/beach.jpg" alt="Sfat HaYam, healing by the sea">
-      <div>
-        <h2 class="reveal" style="font-size:2.4rem">Sfat HaYam</h2>
-        <p class="reveal d1" style="font-family:'Frank Ruhl Libre',serif;font-style:italic;font-size:1.3rem;color:var(--gold2);margin-bottom:18px">Breath, water, and a way back.</p>
-        <p class="reveal d1">Sfat HaYam ("Language of the Sea") was born during the war. It walks alongside IDF reservists and bereaved families on the hardest road of all: the one back to ordinary life. Through workshops of breathwork, freediving and cold-water immersion, it helps them build personal anchors and the tools to carry what they've seen.</p>
-        <p class="reveal d2">It's the quiet answer to the question at the heart of this book: what we really needed wasn't someone with the right words. It was someone who would simply be there.</p>
-        <div class="sfat-stats reveal d2">
-          <span class="stat">2,000+<small>participants so far</small></span>
-          <span class="stat">Since 2023<small>born during the war</small></span>
-        </div>
-        <div class="links-row reveal d3">
-          <a class="chip" style="background:var(--gold);color:#2a2008;border-color:var(--gold)" href="https://www.sfat-hayam.com/" target="_blank" rel="noopener">🌊 Visit sfat-hayam.com →</a>
-        </div>
-      </div>
+    <span class="eyebrow reveal">From the field</span>
+    <div class="rule reveal"></div>
+    <h2 class="reveal">Beyond the pages</h2>
+    <div class="gallery reveal d1">
+      <figure class="g-full"><img src="img/heli.jpg" alt="Convoy and helicopter in the field at dusk"><figcaption>The front line.</figcaption></figure>
+      <figure class="g-a"><img src="img/restface.jpg" alt="Between operations"><figcaption>Between two worlds.</figcaption></figure>
+      <figure class="g-b"><img src="img/reading-book.jpg" alt="Reading the book in the field"><figcaption>Reading, in the quiet between.</figcaption></figure>
+      <figure class="g-c"><img src="img/room.jpg" alt="With a brother in arms"><figcaption>Brothers in arms.</figcaption></figure>
+      <figure class="g-f"><img src="img/ruins.jpg" alt="Ruins at dusk"><figcaption>In the ruins, as the light goes.</figcaption></figure>
+      <figure class="g-g"><img src="img/position.jpg" alt="On the overlook"><figcaption>On the line.</figcaption></figure>
+      <figure class="g-d"><img src="img/library.jpg" alt="At the National Library of Israel"><figcaption>At the National Library of Israel.</figcaption></figure>
+      <figure class="g-e"><img src="img/rest.jpg" alt="A moment of quiet"><figcaption>A moment of quiet.</figcaption></figure>
+      <figure class="g-h"><img src="img/signing.jpg" alt="Tal signing books"><figcaption>Signing copies, back home.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -529,6 +546,7 @@
     <h2 class="reveal">Dual Reality</h2>
     <div class="hero-heb reveal d1" style="color:var(--sea);font-family:'Frank Ruhl Libre',serif;font-style:italic">A story of loss, choice, and what we carry forward.</div>
     <div class="reveal d1"><span class="coming">📖 Coming soon on Amazon · Kindle &amp; Paperback</span></div>
+    <p class="reveal d2" style="margin-top:18px;color:var(--sea)">Every copy gives back to <a href="#give" style="color:var(--sea);font-weight:600">Sfat HaYam</a>.</p>
     <p class="reveal d2" style="color:var(--mut);margin-top:22px">Follow <a href="https://www.instagram.com/tal_hoch" target="_blank" rel="noopener">@tal_hoch</a> to know the moment it's live.</p>
   </div>
 </section>
