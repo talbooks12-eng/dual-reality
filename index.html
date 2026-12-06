@@ -18,6 +18,11 @@
 <meta name="twitter:image" content="https://dualreality.co/img/cover-en.jpg">
 <meta name="author" content="Tal Hoch">
 <meta name="theme-color" content="#0E2A24">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="Dual Reality, Tal Hoch, October 7 poetry, IDF reservist book, Israel war poems, paratrooper diary, Oct 7 memoir, Israeli poetry book, war poetry, Sfat HaYam">
+<link rel="alternate" hreflang="en" href="https://dualreality.co/">
+<link rel="alternate" hreflang="he" href="https://www.metziotkfula.com/">
+<link rel="alternate" hreflang="x-default" href="https://dualreality.co/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&family=Frank+Ruhl+Libre:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -144,8 +149,8 @@
   .sketches h2{font-size:2.8rem;color:var(--ink)}
   .sketches .intro{max-width:620px;margin:14px auto 0;color:var(--mut);font-size:1.08rem}
   .marquee-mask{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .marquee{display:flex;gap:24px;width:max-content;animation:scrollx 150s linear infinite}
-  .marquee:hover{animation-play-state:paused}
+  .marquee{display:flex;gap:24px;width:max-content;animation:scrollx 150s linear infinite;will-change:transform}
+  @media (hover:hover){ .marquee:hover{animation-play-state:paused} }
   .marquee img{height:300px;width:auto;border-radius:14px;box-shadow:0 12px 32px rgba(20,58,49,.12);background:var(--cream);border:1px solid var(--line)}
   @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -232,9 +237,44 @@
   .skip:focus{left:0}
   a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:5px}
   @media (prefers-reduced-motion: reduce){
-    *{animation:none!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+    *:not(.marquee){animation:none!important;transition-duration:.001ms!important}
+    html{scroll-behavior:auto!important}
     .reveal{opacity:1!important;transform:none!important}
   }
+
+  /* FLOATING BUY BUTTON (whole site) */
+  .buy-float{position:fixed;right:18px;bottom:18px;z-index:900;display:inline-flex;align-items:center;gap:9px;
+    background:linear-gradient(135deg,#FF8A00,#FF6A00);color:#fff;padding:15px 26px;border-radius:999px;
+    font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;letter-spacing:.01em;
+    box-shadow:0 10px 30px rgba(255,106,0,.5);animation:buypulse 2.4s ease-in-out infinite;transition:.25s}
+  .buy-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 44px rgba(255,106,0,.65)}
+  @keyframes buypulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* ACCESSIBILITY WIDGET */
+  .a11y-btn{position:fixed;left:18px;bottom:18px;z-index:900;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--deep);color:#fff;font-size:1.5rem;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+  .a11y-btn:hover{background:var(--sea)}
+  .a11y-panel{position:fixed;left:18px;bottom:82px;z-index:901;background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);padding:16px;width:230px;display:none;font-family:'Rubik',sans-serif}
+  .a11y-panel.open{display:block}
+  .a11y-panel h4{font-family:'Rubik';font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+  .a11y-panel button{display:flex;width:100%;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--line);
+    border-radius:9px;padding:11px 13px;margin-bottom:8px;cursor:pointer;font-size:.95rem;color:var(--ink);text-align:left}
+  .a11y-panel button:hover{border-color:var(--gold2);background:#fff}
+  .a11y-panel button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+  /* accessibility states */
+  body.a11y-contrast{filter:contrast(1.35) saturate(1.2)}
+  body.a11y-big{font-size:1.18em}
+  body.a11y-big .hero-text h1{font-size:4.6rem}
+  body.a11y-links a{text-decoration:underline!important}
+  body.a11y-dark{filter:invert(1) hue-rotate(180deg)}
+  body.a11y-dark img,body.a11y-dark .hero:after{filter:invert(1) hue-rotate(180deg)}
+
+  /* REVIEWS: see-more */
+  .rev-more{display:none;margin-top:28px}
+  .rev-more a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sea);color:var(--sea);background:#fff;
+    padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.25s}
+  .rev-more a:hover{background:var(--sea);color:#fff}
 
   /* FAQ */
   .faq{background:var(--cream)}
@@ -277,7 +317,14 @@
     .pair{grid-template-columns:1fr;gap:16px}
     .pair-arrow{transform:rotate(90deg)}
     .pair figure img{height:260px}
-    .marquee img{height:220px}
+    /* sketches: bigger emphasis + faster scroll on mobile */
+    .sketches{padding:70px 0}
+    .marquee{animation-duration:70s}
+    .marquee img{height:270px;border-width:2px}
+    .sketches h2{font-size:2.3rem}
+    /* reviews: show only first 3 on mobile, then "see more" */
+    .rev-grid .rev:nth-child(n+4){display:none}
+    .rev-more{display:block}
     .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}
     .g-a,.g-b,.g-c,.g-d,.g-e,.g-f,.g-g,.g-h{grid-column:span 1;grid-row:span 1}
     .g-a,.g-f{grid-column:span 2;grid-row:span 2}
@@ -354,7 +401,7 @@
   <div class="wrap">
     <span class="eyebrow reveal">About the book</span>
     <div class="rule reveal"></div>
-    <h2 class="reveal">Two worlds, at once.</h2>
+    <h2 class="reveal">Written between two worlds.</h2>
     <div class="body">
       <p class="reveal d1">Dual Reality was scripted by a soldier and written in war. It holds two parallel worlds at once: serving in the IDF reserves since October 7th, through Gaza, Lebanon and beyond, and the quiet, ordinary life waiting back home.</p>
       <p class="pull reveal d1">"A digest of undigested emotions."</p>
@@ -523,6 +570,7 @@
       <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"My son is still in the reserves. Reading this, I finally felt I could glimpse what he can't tell me. Every family should have it."</p><div class="who">Yael M. <span>· reader of the Hebrew edition</span></div></div>
       <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"The illustrations stopped me cold. You feel the quiet between the lines. I've already bought three copies as gifts."</p><div class="who">Daniel K. <span>· reader of the Hebrew edition</span></div></div>
     </div>
+    <div class="rev-more reveal"><a href="reviews.html">Read more reviews →</a></div>
   </div>
 </section>
 
@@ -567,7 +615,7 @@
 </section>
 
 <!-- FINAL -->
-<section class="final">
+<section class="final" id="buy">
   <div class="wrap">
     <span class="eyebrow reveal">Let's keep moving forward</span>
     <h2 class="reveal">Dual Reality</h2>
@@ -638,9 +686,39 @@
   </div>
 </footer>
 
+<!-- FLOATING BUY BUTTON (replace AMAZON_URL when the book is live on Amazon) -->
+<a class="buy-float" href="#buy" aria-label="Buy Dual Reality on Amazon">📖 Buy on Amazon</a>
+
+<!-- ACCESSIBILITY WIDGET -->
+<button class="a11y-btn" id="a11yBtn" aria-label="Accessibility menu" aria-expanded="false">♿</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility settings">
+  <h4>Accessibility</h4>
+  <button data-a11y="a11y-contrast">◐ High contrast</button>
+  <button data-a11y="a11y-big">A+ Larger text</button>
+  <button data-a11y="a11y-links">✎ Highlight links</button>
+  <button data-a11y="a11y-dark">🌙 Dark mode</button>
+  <button id="a11yReset" style="justify-content:center;color:var(--mut)">↺ Reset</button>
+  <a href="#legal-title" style="display:block;text-align:center;font-size:.8rem;color:var(--sea);margin-top:6px">Accessibility statement</a>
+</div>
+
 <script>
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Accessibility widget
+  (function(){
+    const btn=document.getElementById('a11yBtn'), panel=document.getElementById('a11yPanel'), body=document.body;
+    const KEY='dr-a11y';
+    function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+    function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
+    function apply(s){['a11y-contrast','a11y-big','a11y-links','a11y-dark'].forEach(c=>body.classList.toggle(c,!!s[c]));
+      document.querySelectorAll('[data-a11y]').forEach(b=>b.classList.toggle('on',!!s[b.dataset.a11y]));}
+    let state=load(); apply(state);
+    btn.addEventListener('click',()=>{const o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+    document.querySelectorAll('[data-a11y]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.a11y;state[k]=!state[k];save(state);apply(state)}));
+    document.getElementById('a11yReset').addEventListener('click',()=>{state={};save(state);apply(state)});
+    document.addEventListener('click',e=>{if(!panel.contains(e.target)&&e.target!==btn)panel.classList.remove('open')});
+  })();
 </script>
 </body>
 </html>
