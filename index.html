@@ -263,12 +263,12 @@
   .a11y-panel button:hover{border-color:var(--gold2);background:#fff}
   .a11y-panel button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
   /* accessibility states (applied to #page so fixed controls never get filtered/hidden) */
-  #page.a11y-contrast{filter:contrast(1.35) saturate(1.2)}
+  #page.a11y-contrast{filter:contrast(1.4) saturate(1.15) brightness(.97)}
   #page.a11y-big{font-size:1.18em}
   #page.a11y-big .hero-text h1{font-size:4.6rem}
-  #page.a11y-links a{text-decoration:underline!important}
-  #page.a11y-dark{filter:invert(1) hue-rotate(180deg)}
-  #page.a11y-dark img,#page.a11y-dark .hero:after{filter:invert(1) hue-rotate(180deg)}
+  #page.a11y-links a{text-decoration:underline!important;font-weight:500}
+  #page.a11y-readable{letter-spacing:.03em;word-spacing:.12em;line-height:2.1}
+  #page.a11y-readable p,#page.a11y-readable .q{line-height:2.1}
 
   /* REVIEWS: see-more */
   .rev-more{display:none;margin-top:28px}
@@ -693,13 +693,15 @@
 <a class="buy-float" href="#buy" aria-label="Buy Dual Reality on Amazon">📖 Buy on Amazon</a>
 
 <!-- ACCESSIBILITY WIDGET -->
-<button class="a11y-btn" id="a11yBtn" aria-label="Accessibility menu" aria-expanded="false">♿</button>
+<button class="a11y-btn" id="a11yBtn" aria-label="Accessibility menu" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><circle cx="12" cy="3.5" r="2"/><path d="M12 6.5c-1 0-6 .9-6 .9a1.1 1.1 0 0 0 .3 2.1l3.4-.5v2.2l-2.3 5.6a1.2 1.2 0 0 0 2.2.9L12 14l2.4 3.7a1.2 1.2 0 0 0 2.2-.9L14.3 11V9l3.4.5a1.1 1.1 0 0 0 .3-2.1s-5-.9-6-.9z"/></svg>
+</button>
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility settings">
   <h4>Accessibility</h4>
-  <button data-a11y="a11y-contrast">◐ High contrast</button>
-  <button data-a11y="a11y-big">A+ Larger text</button>
-  <button data-a11y="a11y-links">✎ Highlight links</button>
-  <button data-a11y="a11y-dark">🌙 Dark mode</button>
+  <button data-a11y="a11y-big">A+&nbsp;&nbsp;Larger text</button>
+  <button data-a11y="a11y-contrast">◐&nbsp;&nbsp;High contrast</button>
+  <button data-a11y="a11y-links">✎&nbsp;&nbsp;Highlight links</button>
+  <button data-a11y="a11y-readable">¶&nbsp;&nbsp;Readable spacing</button>
   <button id="a11yReset" style="justify-content:center;color:var(--mut)">↺ Reset</button>
   <a href="#legal-title" style="display:block;text-align:center;font-size:.8rem;color:var(--sea);margin-top:6px">Accessibility statement</a>
 </div>
@@ -714,7 +716,7 @@
     const KEY='dr-a11y';
     function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
     function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
-    function apply(s){['a11y-contrast','a11y-big','a11y-links','a11y-dark'].forEach(c=>body.classList.toggle(c,!!s[c]));
+    function apply(s){['a11y-contrast','a11y-big','a11y-links','a11y-readable'].forEach(c=>body.classList.toggle(c,!!s[c]));
       document.querySelectorAll('[data-a11y]').forEach(b=>b.classList.toggle('on',!!s[b.dataset.a11y]));}
     let state=load(); apply(state);
     btn.addEventListener('click',()=>{const o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
