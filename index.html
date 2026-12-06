@@ -262,13 +262,13 @@
     border-radius:9px;padding:11px 13px;margin-bottom:8px;cursor:pointer;font-size:.95rem;color:var(--ink);text-align:left}
   .a11y-panel button:hover{border-color:var(--gold2);background:#fff}
   .a11y-panel button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
-  /* accessibility states */
-  body.a11y-contrast{filter:contrast(1.35) saturate(1.2)}
-  body.a11y-big{font-size:1.18em}
-  body.a11y-big .hero-text h1{font-size:4.6rem}
-  body.a11y-links a{text-decoration:underline!important}
-  body.a11y-dark{filter:invert(1) hue-rotate(180deg)}
-  body.a11y-dark img,body.a11y-dark .hero:after{filter:invert(1) hue-rotate(180deg)}
+  /* accessibility states (applied to #page so fixed controls never get filtered/hidden) */
+  #page.a11y-contrast{filter:contrast(1.35) saturate(1.2)}
+  #page.a11y-big{font-size:1.18em}
+  #page.a11y-big .hero-text h1{font-size:4.6rem}
+  #page.a11y-links a{text-decoration:underline!important}
+  #page.a11y-dark{filter:invert(1) hue-rotate(180deg)}
+  #page.a11y-dark img,#page.a11y-dark .hero:after{filter:invert(1) hue-rotate(180deg)}
 
   /* REVIEWS: see-more */
   .rev-more{display:none;margin-top:28px}
@@ -371,6 +371,7 @@
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
+<div id="page">
 
 <!-- HERO -->
 <header class="hero" id="main" tabindex="-1">
@@ -686,6 +687,8 @@
   </div>
 </footer>
 
+</div><!-- /#page -->
+
 <!-- FLOATING BUY BUTTON (replace AMAZON_URL when the book is live on Amazon) -->
 <a class="buy-float" href="#buy" aria-label="Buy Dual Reality on Amazon">📖 Buy on Amazon</a>
 
@@ -707,7 +710,7 @@
 
   // Accessibility widget
   (function(){
-    const btn=document.getElementById('a11yBtn'), panel=document.getElementById('a11yPanel'), body=document.body;
+    const btn=document.getElementById('a11yBtn'), panel=document.getElementById('a11yPanel'), body=document.getElementById('page');
     const KEY='dr-a11y';
     function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
     function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
