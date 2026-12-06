@@ -719,10 +719,10 @@
     function apply(s){['a11y-contrast','a11y-big','a11y-links','a11y-readable'].forEach(c=>body.classList.toggle(c,!!s[c]));
       document.querySelectorAll('[data-a11y]').forEach(b=>b.classList.toggle('on',!!s[b.dataset.a11y]));}
     let state=load(); apply(state);
-    btn.addEventListener('click',()=>{const o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-    document.querySelectorAll('[data-a11y]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.a11y;state[k]=!state[k];save(state);apply(state)}));
-    document.getElementById('a11yReset').addEventListener('click',()=>{state={};save(state);apply(state)});
-    document.addEventListener('click',e=>{if(!panel.contains(e.target)&&e.target!==btn)panel.classList.remove('open')});
+    btn.addEventListener('click',e=>{e.stopPropagation();const o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+    document.querySelectorAll('[data-a11y]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const k=b.dataset.a11y;state[k]=!state[k];save(state);apply(state)}));
+    document.getElementById('a11yReset').addEventListener('click',e=>{e.stopPropagation();state={};save(state);apply(state)});
+    document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!btn.contains(e.target))panel.classList.remove('open')});
   })();
 </script>
 </body>
