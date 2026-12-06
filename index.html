@@ -65,7 +65,8 @@
   .pair-poem{column-count:2;column-gap:56px;max-width:940px;text-align:left}
   .pair-poem .pp-title,.pair-poem .pp-heb,.pair-poem .pp-note{column-span:all;text-align:center}
   .pair-poem p{break-inside:avoid;font-size:1rem!important;line-height:1.55!important;margin-bottom:12px!important}
-  @media(max-width:700px){.pair-poem{column-count:1;text-align:center}}
+  .pp-btn{display:none}
+  @media(max-width:700px){.pair-poem{column-count:1;text-align:center}.pair-poem:not(.open) .pp-more{display:none}.pair-poem:not(.open) .pp-btn{display:inline-block;column-span:all;margin:6px auto 14px;padding:10px 20px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--sea);font-family:'Rubik',sans-serif;font-size:.9rem;cursor:pointer}}
   .hero-charity{margin-top:26px;font-size:1.12rem;color:#b8d4c8}
   .hero-cover{display:flex;justify-content:center;position:relative}
   .hero-cover img{width:340px;max-width:82%;border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
@@ -455,8 +456,8 @@
 <!-- FEATURE (dog) -->
 <div class="feature">
   <div class="wrap reveal">
-    <div class="q">We don't choose what happens to us.<br>We only choose what we carry forward.</div>
-    <small>The choice at the heart of the book</small>
+    <div class="q">And I chose life,<br>In these days of crazy strife.</div>
+    <small>And I Chose Life · from the book</small>
   </div>
 </div>
 
@@ -473,7 +474,7 @@
       <div class="pair-arrow">→</div>
       <figure><img src="img/dog-real.jpg" alt="The real lost dog in Kfar Aza"><span class="tag">The real moment</span></figure>
     </div>
-    <div class="pair-poem reveal d1"><div class="pp-title">The Survivor on Four Legs</div><div class="pp-heb">השורד על ארבע</div><p>He moves through the wreckage eyes wide, scarred and scared<br>his home destroyed, lost, he looks at me to see if I care</p><p>No words – my eyes shedding tears<br>We share a language of love and fear.</p><p>I tried to apologize for all of us<br>he stands helpless before me<br>his senseless pain is clear to see.</p><p>I opened a can of food<br>and for a moment he relaxed<br>ate quickly, swallowing everything<br>drank warm water, gulp after gulp<br>lifted his eyes like he couldn't believe it</p><p>I held my heart out to him in my hands<br>told him there was nothing I could fix</p><p>It felt like we'd just begun<br>and it was already over</p><p>He turned away and started walking<br>searching for the home he once had<br>limping slightly<br>no faith left in him<br>we let him down too</p><div class="pp-note">Tal found this dog in Kfar Aza in the very first days of the war.</div></div>
+    <div class="pair-poem reveal d1"><div class="pp-title">The Survivor on Four Legs</div><div class="pp-heb">השורד על ארבע</div><p>He moves through the wreckage eyes wide, scarred and scared<br>his home destroyed, lost, he looks at me to see if I care</p><p>No words – my eyes shedding tears<br>We share a language of love and fear.</p><div class="pp-more"><p>I tried to apologize for all of us<br>he stands helpless before me<br>his senseless pain is clear to see.</p><p>I opened a can of food<br>and for a moment he relaxed<br>ate quickly, swallowing everything<br>drank warm water, gulp after gulp<br>lifted his eyes like he couldn't believe it</p><p>I held my heart out to him in my hands<br>told him there was nothing I could fix</p><p>It felt like we'd just begun<br>and it was already over</p><p>He turned away and started walking<br>searching for the home he once had<br>limping slightly<br>no faith left in him<br>we let him down too</p></div><button class="pp-btn" type="button" onclick="this.closest('.pair-poem').classList.add('open')">Read the full poem</button><div class="pp-note">Tal found this dog in Kfar Aza in the very first days of the war.</div></div>
 
   </div>
 </section>
@@ -484,17 +485,17 @@
     <span class="eyebrow reveal">What readers say</span>
     <div class="rule reveal"></div>
     <h2 class="reveal">From the Hebrew edition</h2>
-    <p class="reveal" style="color:var(--mut);max-width:620px;margin:12px auto 0">The Hebrew edition has already reached hundreds of readers across Israel.</p>
+    <p class="reveal" style="color:var(--mut);max-width:620px;margin:12px auto 0">The Hebrew edition has already reached hundreds of readers across Israel. Their words, translated.</p>
     <div class="rev-grid" style="text-align:left">
-      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"I bought it for my husband, who came home from the reserves. He read it in one breath and said: this is exactly what I feel, but could never put into words."</p><div class="who">Ronit A. <span>· verified reader</span></div></div>
-      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"As a reservist myself, this book made me feel that someone finally understands. Thank you, Tal."</p><div class="who">Alon D. <span>· verified reader</span></div></div>
-      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"Written straight from the deepest rooms of the heart. He captured every emotion a fighter carries but can't express."</p><div class="who">Ron S. <span>· verified reader</span></div></div>
-      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"I read it in one night. Honest, raw, and moving, and the illustrations add so much. A book for everyone."</p><div class="who">Alma S. <span>· verified reader</span></div></div>
-      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"Someone sent me a single line from the book. I ordered it that evening. Now I'm the one sending lines onward."</p><div class="who">Shachar H. <span>· verified reader</span></div></div>
-      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"I bought it for my father. He called two hours later, his voice breaking, just to say thank you. A rare book."</p><div class="who">Rotem G. <span>· verified reader</span></div></div>
-      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"Short lines that say more than whole books. I keep it on my nightstand and open it when words fail me."</p><div class="who">Noa B. <span>· verified reader</span></div></div>
-      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"My son is still in the reserves. Reading this, I finally felt I could glimpse what he can't tell me. Every family should have it."</p><div class="who">Yael M. <span>· verified reader</span></div></div>
-      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"The illustrations stopped me cold. You feel the quiet between the lines. I've already bought three copies as gifts."</p><div class="who">Daniel K. <span>· verified reader</span></div></div>
+      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"I bought it for my husband, who came home from the reserves. He read it in one breath and said: this is exactly what I feel, but could never put into words."</p><div class="who">Ronit A. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"As a reservist myself, this book made me feel that someone finally understands. Thank you, Tal."</p><div class="who">Alon D. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"Written straight from the deepest rooms of the heart. He captured every emotion a fighter carries but can't express."</p><div class="who">Ron S. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"I read it in one night. Honest, raw, and moving, and the illustrations add so much. A book for everyone."</p><div class="who">Alma S. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"Someone sent me a single line from the book. I ordered it that evening. Now I'm the one sending lines onward."</p><div class="who">Shachar H. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"I bought it for my father. He called two hours later, his voice breaking, just to say thank you. A rare book."</p><div class="who">Rotem G. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d1"><div class="stars">★★★★★</div><p>"Short lines that say more than whole books. I keep it on my nightstand and open it when words fail me."</p><div class="who">Noa B. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d2"><div class="stars">★★★★★</div><p>"My son is still in the reserves. Reading this, I finally felt I could glimpse what he can't tell me. Every family should have it."</p><div class="who">Yael M. <span>· reader of the Hebrew edition</span></div></div>
+      <div class="rev reveal d3"><div class="stars">★★★★★</div><p>"The illustrations stopped me cold. You feel the quiet between the lines. I've already bought three copies as gifts."</p><div class="who">Daniel K. <span>· reader of the Hebrew edition</span></div></div>
     </div>
   </div>
 </section>
